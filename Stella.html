@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour Stella (Curly) - Une question sincère</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff0033;
+            --secondary: #ff3366;
+            --accent: #ff0033;
+            --light: #ffffff;
+            --yellow: #FFD700;
+            --dark-red: #cc0029;
+            --gray: #f5f5f5;
+            --text: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0a;
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* Ciel étoilé */
+        .starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite var(--delay);
+        }
+        
+        .big-star {
+            background-color: var(--yellow);
+            box-shadow: 0 0 15px var(--yellow), 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+        
+        .medium-star {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .small-star {
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+        
+        /* Étoiles filantes */
+        .shooting-star {
+            position: absolute;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+            transform: rotate(-45deg);
+            animation: shoot linear forwards;
+            z-index: -1;
+        }
+        
+        @keyframes shoot {
+            0% {
+                opacity: 0;
+                transform: translateX(-100px) translateY(-100px) rotate(-45deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(calc(100vw + 100px)) translateY(calc(100vh + 100px)) rotate(-45deg);
+            }
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Header */
+        .hero {
+            text-align: center;
+            padding: 100px 20px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 0, 51, 0.15) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: var(--light);
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 0, 51, 0.8), 0 0 40px rgba(255, 0, 51, 0.4);
+        }
+        
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--light);
+            font-weight: 300;
+            margin-top: 20px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+        
+        .heart-divider {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin: 40px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            animation: heartbeat 2s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Message Section */
+        .message-section {
+            background: rgba(20, 10, 15, 0.85);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 60px;
+            margin: 50px 0;
+            border: 1px solid rgba(255, 0, 51, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            position: relative;
+        }
+        
+        .message-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+        }
+        
+        .message-content {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            line-height: 2;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.95);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .message-content p {
+            margin-bottom: 35px;
+            position: relative;
+            padding: 15px 0;
+        }
+        
+        .highlight {
+            color: var(--yellow);
+            font-style: italic;
+            font-weight: 500;
+        }
+        
+        /* Souvenirs Gallery - Améliorée */
+        .souvenirs-section {
+            margin: 80px 0;
+        }
+        
+        .section-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            text-align: center;
+            color: var(--light);
+            margin-bottom: 50px;
+            text-shadow: 0 0 15px rgba(255, 0, 51, 0.7);
+        }
+        
+        .upload-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            border: 2px dashed rgba(255, 0, 51, 0.3);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-section:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary);
+        }
+        
+        .upload-btn {
+            background: linear-gradient(135deg, #ff0033, #cc0029);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin: 10px;
+        }
+        
+        .upload-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 0, 51, 0.4);
+        }
+        
+        .upload-instructions {
+            margin-top: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+        
+        /* Nouveau design de galerie avec lightbox */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+            min-height: 200px;
+        }
+        
+        .empty-gallery {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(255, 255, 255, 0.5);
+            font-style: italic;
+        }
+        
+        .empty-gallery i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: rgba(255, 0, 51, 0.3);
+        }
+        
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s ease;
+            position: relative;
+            cursor: pointer;
+            background: #1a1a1a;
+            aspect-ratio: 1/1;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(255, 0, 51, 0.3);
+        }
+        
+        .gallery-item img, .gallery-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img, .gallery-item:hover video {
+            transform: scale(1.05);
+        }
+        
+        .item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .gallery-item:hover .item-overlay {
+            opacity: 1;
+        }
+        
+        .item-btn {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .item-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .delete-btn {
+            background: rgba(255, 0, 0, 0.8);
+            color: white;
+        }
+        
+        .delete-btn:hover {
+            background: #ff0000;
+        }
+        
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+        
+        .lightbox img, .lightbox video {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 10px;
+            box-shadow: 0 0 40px rgba(255, 0, 51, 0.3);
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .lightbox-close:hover {
+            background: var(--yellow);
+            transform: rotate(90deg);
+        }
+        
+        /* Poème Section */
+        .poem-section {
+            background: rgba(15, 10, 20, 0.85);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 70px 50px;
+            margin: 80px 0;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+        
+        .poem-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--light);
+            text-align: center;
+            margin-bottom: 50px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+        
+        .poem-author {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--yellow);
+            text-align: center;
+            margin-bottom: 40px;
+            font-style: italic;
+            opacity: 0.8;
+        }
+        
+        .poem-content {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            line-height: 2.2;
+            color: rgba(255, 255, 255, 0.95);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .poem-line {
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s forwards;
+            padding: 0 20px;
+        }
+        
+        .poem-line::before {
+            content: '❧';
+            position: absolute;
+            left: -10px;
+            color: var(--yellow);
+            opacity: 0.7;
+        }
+        
+        /* Question Section - Respectueuse */
+        .question-section {
+            text-align: center;
+            padding: 80px 20px;
+            margin: 100px 0;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        
+        .question-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+        }
+        
+        .question {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem;
+            color: var(--light);
+            margin-bottom: 40px;
+            line-height: 1.4;
+        }
+        
+        .question-note {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-style: italic;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 20px 60px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            min-width: 220px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .btn-yes {
+            background: linear-gradient(135deg, #ff0033, #cc0029);
+            color: white;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .btn-no {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* Réponses respectueuses */
+        .response-container {
+            display: none;
+            text-align: center;
+            padding: 60px 40px;
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .response-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--light);
+            margin-bottom: 30px;
+        }
+        
+        .response-message {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .respect-message {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+            margin-top: 20px;
+        }
+        
+        /* WhatsApp Confirmation CORRIGÉE */
+        .whatsapp-confirmation {
+            display: none;
+            margin-top: 40px;
+            padding: 40px;
+            background: rgba(37, 211, 102, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .whatsapp-confirmation i {
+            font-size: 4rem;
+            color: #25D366;
+            margin-bottom: 20px;
+        }
+        
+        .whatsapp-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 40px;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.6);
+            background: #1da851;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 60px 20px 40px;
+            margin-top: 80px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: var(--light);
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        /* Animations */
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title { font-size: 3rem; }
+            .subtitle { font-size: 1.2rem; }
+            .question { font-size: 2.2rem; }
+            .buttons-container { gap: 20px; }
+            .btn { padding: 18px 40px; font-size: 1.5rem; min-width: 180px; }
+            .message-section, .poem-section { padding: 40px 20px; }
+            .gallery-container { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; }
+            .poem-content { font-size: 1.4rem; }
+            .heart-divider { font-size: 2rem; gap: 15px; }
+            .section-title { font-size: 2.5rem; }
+            .whatsapp-btn { padding: 12px 30px; font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Ciel étoilé -->
+    <div class="starfield" id="starfield"></div>
+    
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightbox-close">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="">
+            <video id="lightbox-video" controls style="display: none;"></video>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Header Section -->
+        <section class="hero">
+            <h1 class="title">Pour Stella (Curly)</h1>
+            <div class="heart-divider">
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-star" style="color: var(--yellow);"></i>
+                <i class="fas fa-heart"></i>
+            </div>
+            <p class="subtitle">Un message sincère venant du cœur</p>
+        </section>
+        
+        <!-- Message Personnel -->
+        <section class="message-section">
+            <div class="message-content">
+                <p>Chère Stella,</p>
+                <p>J'ai créé cette page pour te parler sincèrement, sans faux-semblants ni déclarations exagérées.</p>
+                <p>Je voulais te montrer que chaque moment partagé avec toi compte pour moi, et que j'apprécie profondément la personne que tu es.</p>
+                <p>Tu mérites toujours le respect et la sincérité, et c'est dans cet esprit que je t'adresse ces mots.</p>
+                <p>Que ta décision soit ce qu'elle sera, elle sera respectée, car ton bonheur et ton bien-être sont ce qui importe le plus.</p>
+            </div>
+        </section>
+        
+        <!-- Section Souvenirs avec upload -->
+        <section class="souvenirs-section">
+            <h2 class="section-title">Nos Moments</h2>
+            
+            <div class="upload-section">
+                <p style="margin-bottom: 20px; color: rgba(255,255,255,0.9);">Ajoute nos souvenirs ici :</p>
+                <div>
+                    <button class="upload-btn" onclick="document.getElementById('photo-upload').click()">
+                        <i class="fas fa-camera"></i> Ajouter une photo
+                    </button>
+                    <button class="upload-btn" onclick="document.getElementById('video-upload').click()">
+                        <i class="fas fa-video"></i> Ajouter une vidéo
+                    </button>
+                </div>
+                <p class="upload-instructions">
+                    Tu peux ajouter autant de photos et vidéos que tu veux. 
+                    Clique sur une image pour la voir en grand, ou télécharge-la.
+                    Tu peux aussi supprimer des médias en cliquant sur la poubelle.
+                </p>
+                <input type="file" id="photo-upload" accept="image/*" multiple style="display: none;">
+                <input type="file" id="video-upload" accept="video/*" multiple style="display: none;">
+            </div>
+            
+            <div class="gallery-container" id="gallery">
+                <!-- Message quand la galerie est vide -->
+                <div class="empty-gallery" id="empty-gallery">
+                    <i class="fas fa-images"></i>
+                    <p>Aucune photo ou vidéo pour le moment</p>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">Clique sur les boutons ci-dessus pour ajouter vos souvenirs</p>
+                </div>
+                <!-- Les médias seront ajoutés ici dynamiquement -->
+            </div>
+        </section>
+        
+        <!-- Poème de Victor Hugo -->
+        <section class="poem-section">
+            <h2 class="poem-title">Aimons toujours ! Aimons encore !</h2>
+            <div class="poem-author">Victor Hugo</div>
+            <div class="poem-content">
+                <div class="poem-line">Aimons toujours ! aimons encore !</div>
+                <div class="poem-line">Quand l'amour s'en va, l'espoir fuit.</div>
+                <div class="poem-line">L'amour, c'est le cri de l'aurore,</div>
+                <div class="poem-line">L'amour c'est l'hymne de la nuit.</div>
+                <div class="poem-line">Ce que le flot dit aux rivages,</div>
+                <div class="poem-line">Ce que le vent dit aux vieux monts,</div>
+                <div class="poem-line">Ce que l'astre dit aux nuages,</div>
+                <div class="poem-line">C'est le mot ineffable : Aimons !</div>
+                <div class="poem-line">L'amour fait songer, vivre et croire.</div>
+                <div class="poem-line">Il a pour réchauffer le cœur,</div>
+                <div class="poem-line">Un rayon de plus que la gloire,</div>
+                <div class="poem-line">Et ce rayon c'est le bonheur !</div>
+            </div>
+        </section>
+        
+        <!-- Question Importante avec respect -->
+        <section class="question-section">
+            <h2 class="question">Stella, après tout ce que nous avons partagé...</h2>
+            <p class="question-note">Je te pose cette question avec tout le respect que je te dois,</p>
+            <h2 class="question" style="font-size: 3.5rem; margin-top: 20px;">...accepterais-tu d'être ma petite amie ?</h2>
+            
+            <p class="question-note" style="margin-top: 40px;">
+                Sache que ta réponse, quelle qu'elle soit, sera respectée.
+                Tu as le droit de dire non, et je respecterai toujours ton choix.
+            </p>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="signature">Avec sincérité et respect</div>
+            <p style="color: rgba(255,255,255,0.7);">Merci d'être toi, Stella</p>
+        </footer>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Éléments DOM
+            const yesBtn = document.getElementById('yes-btn');
+            const noBtn = document.getElementById('no-btn');
+            const responseYes = document.getElementById('response-yes');
+            const responseNo = document.getElementById('response-no');
+            const whatsappConfirmation = document.getElementById('whatsapp-confirmation');
+            const whatsappMessage = document.getElementById('whatsapp-message');
+            const whatsappLink = document.getElementById('whatsapp-link');
+            const gallery = document.getElementById('gallery');
+            const emptyGallery = document.getElementById('empty-gallery');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxVideo = document.getElementById('lightbox-video');
+            const lightboxClose = document.getElementById('lightbox-close');
+            const photoUpload = document.getElementById('photo-upload');
+            const videoUpload = document.getElementById('video-upload');
+            const starfield = document.getElementById('starfield');
+            
+            // Variables
+            let answerGiven = false;
+            let mediaItems = [];
+            
+            // Créer le ciel étoilé
+            function createStarfield() {
+                const starCount = 150;
+                
+                for (let i = 0; i < starCount; i++) {
+                    const star = document.createElement('div');
+                    star.classList.add('star');
+                    
+                    const size = Math.random();
+                    if (size > 0.9) {
+                        star.classList.add('big-star');
+                        star.style.width = `${Math.random() * 4 + 3}px`;
+                        star.style.height = star.style.width;
+                    } else if (size > 0.7) {
+                        star.classList.add('medium-star');
+                        star.style.width = `${Math.random() * 2 + 2}px`;
+                        star.style.height = star.style.width;
+                    } else {
+                        star.classList.add('small-star');
+                        star.style.width = `${Math.random() * 1.5 + 1}px`;
+                        star.style.height = star.style.width;
+                    }
+                    
+                    star.style.left = `${Math.random() * 100}%`;
+                    star.style.top = `${Math.random() * 100}%`;
+                    
+                    const duration = Math.random() * 5 + 3;
+                    const delay = Math.random() * 5;
+                    star.style.setProperty('--duration', `${duration}s`);
+                    star.style.setProperty('--delay', `${delay}s`);
+                    
+                    starfield.appendChild(star);
+                }
+                
+                // Étoiles filantes occasionnelles
+                setInterval(() => {
+                    if (Math.random() > 0.8) {
+                        createShootingStar();
+                    }
+                }, 5000);
+            }
+            
+            function createShootingStar() {
+                const shootingStar = document.createElement('div');
+                shootingStar.classList.add('shooting-star');
+                
+                shootingStar.style.left = `${Math.random() * 100}%`;
+                shootingStar.style.top = `${Math.random() * 50}%`;
+                
+                const duration = Math.random() * 2 + 1;
+                shootingStar.style.animationDuration = `${duration}s`;
+                
+                starfield.appendChild(shootingStar);
+                
+                setTimeout(() => {
+                    if (shootingStar.parentNode) {
+                        shootingStar.remove();
+                    }
+                }, duration * 1000);
+            }
+            
+            // Système d'upload de médias
+            function initializeUploadSystem() {
+                photoUpload.addEventListener('change', function(e) {
+                    handleFiles(e.target.files, 'image');
+                    this.value = '';
+                });
+                
+                videoUpload.addEventListener('change', function(e) {
+                    handleFiles(e.target.files, 'video');
+                    this.value = '';
+                });
+                
+                // Pas de médias par défaut - galerie vide
+                updateEmptyGallery();
+            }
+            
+            function handleFiles(files, type) {
+                Array.from(files).forEach(file => {
+                    if (type === 'image') {
+                        const reader = new FileReader();
+                        
+                        reader.onload = function(e) {
+                            const mediaItem = {
+                                type: 'image',
+                                url: e.target.result,
+                                name: file.name,
+                                id: Date.now() + Math.random()
+                            };
+                            
+                            mediaItems.push(mediaItem);
+                            addMediaToGallery(mediaItem);
+                            updateEmptyGallery();
+                        };
+                        
+                        reader.readAsDataURL(file);
+                    } else {
+                        const videoURL = URL.createObjectURL(file);
+                        const mediaItem = {
+                            type: 'video',
+                            url: videoURL,
+                            name: file.name,
+                            id: Date.now() + Math.random()
+                        };
+                        
+                        mediaItems.push(mediaItem);
+                        addMediaToGallery(mediaItem);
+                        updateEmptyGallery();
+                    }
+                });
+            }
+            
+            function updateEmptyGallery() {
+                if (mediaItems.length === 0) {
+                    emptyGallery.style.display = 'block';
+                } else {
+                    emptyGallery.style.display = 'none';
+                }
+            }
+            
+            function addMediaToGallery(mediaItem) {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.dataset.id = mediaItem.id;
+                
+                if (mediaItem.type === 'image') {
+                    galleryItem.innerHTML = `
+                        <img src="${mediaItem.url}" alt="${mediaItem.name}" loading="lazy">
+                        <div class="item-overlay">
+                            <button class="item-btn view-btn" data-url="${mediaItem.url}" data-type="image">
+                                <i class="fas fa-expand"></i> Voir
+                            </button>
+                            <button class="item-btn download-btn" data-url="${mediaItem.url}" data-name="${mediaItem.name}">
+                                <i class="fas fa-download"></i> Télécharger
+                            </button>
+                            <button class="item-btn delete-btn" data-id="${mediaItem.id}">
+                                <i class="fas fa-trash"></i> Supprimer
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    galleryItem.innerHTML = `
+                        <video muted loop>
+                            <source src="${mediaItem.url}" type="video/mp4">
+                        </video>
+                        <div class="item-overlay">
+                            <button class="item-btn view-btn" data-url="${mediaItem.url}" data-type="video">
+                                <i class="fas fa-expand"></i> Voir
+                            </button>
+                            <button class="item-btn download-btn" data-url="${mediaItem.url}" data-name="${mediaItem.name}">
+                                <i class="fas fa-download"></i> Télécharger
+                            </button>
+                            <button class="item-btn delete-btn" data-id="${mediaItem.id}">
+                                <i class="fas fa-trash"></i> Supprimer
+                            </button>
+                        </div>
+                    `;
+                }
+                
+                gallery.appendChild(galleryItem);
+            }
+            
+            // Lightbox
+            function initializeLightbox() {
+                document.addEventListener('click', function(e) {
+                    if (e.target.closest('.view-btn')) {
+                        const btn = e.target.closest('.view-btn');
+                        const url = btn.getAttribute('data-url');
+                        const type = btn.getAttribute('data-type');
+                        
+                        if (type === 'image') {
+                            lightboxImg.src = url;
+                            lightboxImg.style.display = 'block';
+                            lightboxVideo.style.display = 'none';
+                        } else {
+                            lightboxVideo.innerHTML = `<source src="${url}" type="video/mp4">`;
+                            lightboxImg.style.display = 'none';
+                            lightboxVideo.style.display = 'block';
+                            lightboxVideo.load();
+                        }
+                        
+                        lightbox.style.display = 'flex';
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+                
+                lightboxClose.addEventListener('click', closeLightbox);
+                lightbox.addEventListener('click', function(e) {
+                    if (e.target === lightbox) {
+                        closeLightbox();
+                    }
+                });
+                
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape') {
+                        closeLightbox();
+                    }
+                });
+            }
+            
+            function closeLightbox() {
+                lightbox.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                if (lightboxVideo.style.display !== 'none') {
+                    lightboxVideo.pause();
+                }
+            }
+            
+            // Téléchargement et suppression
+            function initializeGalleryActions() {
+                document.addEventListener('click', function(e) {
+                    // Téléchargement
+                    if (e.target.closest('.download-btn')) {
+                        const btn = e.target.closest('.download-btn');
+                        const url = btn.getAttribute('data-url');
+                        const name = btn.getAttribute('data-name') || 'souvenir';
+                        
+                        const link = document.createElement('a');
+                        link.href = url;
+                        link.download = name;
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                    }
+                    
+                    // Suppression
+                    if (e.target.closest('.delete-btn')) {
+                        const btn = e.target.closest('.delete-btn');
+                        const id = btn.getAttribute('data-id');
+                        
+                        // Supprimer de l'array
+                        mediaItems = mediaItems.filter(item => item.id != id);
+                        
+                        // Supprimer du DOM
+                        const itemToRemove = document.querySelector(`.gallery-item[data-id="${id}"]`);
+                        if (itemToRemove) {
+                            itemToRemove.remove();
+                        }
+                        
+                        updateEmptyGallery();
+                    }
+                });
+            }
+            
+            
+            
+            
+            function createSubtleCelebration() {
+                // Ajouter quelques étoiles filantes
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(createShootingStar, i * 300);
+                }
+                
+                // Animation douce des étoiles existantes
+                const stars = document.querySelectorAll('.big-star');
+                stars.forEach(star => {
+                    star.style.animation = 'twinkle 0.5s infinite';
+                });
+            }
+            
+            function showRespectMessage() {
+                // Message de respect qui tombe doucement
+                const respectMsg = document.createElement('div');
+                respectMsg.textContent = "Ton choix est respecté";
+                respectMsg.style.position = 'fixed';
+                respectMsg.style.top = '20%';
+                respectMsg.style.left = '50%';
+                respectMsg.style.transform = 'translateX(-50%)';
+                respectMsg.style.color = 'var(--yellow)';
+                respectMsg.style.fontSize = '1.8rem';
+                respectMsg.style.fontFamily = "'Dancing Script', cursive";
+                respectMsg.style.opacity = '0';
+                respectMsg.style.zIndex = '1000';
+                respectMsg.style.textAlign = 'center';
+                respectMsg.style.padding = '20px';
+                respectMsg.style.animation = 'fadeIn 1s forwards';
+                
+                document.body.appendChild(respectMsg);
+                
+                setTimeout(() => {
+                    respectMsg.style.transition = 'opacity 1s';
+                    respectMsg.style.opacity = '0';
+                    setTimeout(() => {
+                        if (respectMsg.parentNode) {
+                            document.body.removeChild(respectMsg);
+                        }
+                    }, 1000);
+                }, 3000);
+            }
+            
+            // Animation du poème
+            function animatePoem() {
+                const lines = document.querySelectorAll('.poem-line');
+                lines.forEach((line, index) => {
+                    setTimeout(() => {
+                        line.style.animation = 'fadeUp 1s forwards';
+                    }, index * 500);
+                });
+            }
+            
+            // Initialisation
+            createStarfield();
+            initializeUploadSystem();
+            initializeLightbox();
+            initializeGalleryActions();
+            
+            // Animer le poème après chargement
+            setTimeout(animatePoem, 1000);
+            
+            // Faire jouer les vidéos au survol
+            document.addEventListener('mouseover', function(e) {
+                if (e.target.tagName === 'VIDEO' && e.target.muted) {
+                    e.target.play();
+                }
+            });
+            
+            document.addEventListener('mouseout', function(e) {
+                if (e.target.tagName === 'VIDEO' && e.target.muted) {
+                    e.target.pause();
+                    e.target.currentTime = 0;
+                }
+            });
+            
+            // IMPORTANT : Remplace ce numéro par le tien
+            console.log("N'oublie pas de remplacer le numéro WhatsApp à la ligne 742 et 755 par ton vrai numéro !");
+        });
+    </script>
+</body>
+</html>
